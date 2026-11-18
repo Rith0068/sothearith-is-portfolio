@@ -1,10 +1,7 @@
 <template>
   <main class="bg-black w-full text-white relative overflow-x-hidden min-h-screen">
-    <!-- GPU-Accelerated Background Grid -->
-    <div
-      class="fixed inset-0 z-0 bg-black pointer-events-none transform-gpu"
-      style="background-image: linear-gradient(to right, rgba(255,255,255,0.05) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.05) 1px, transparent 1px); background-size: 40px 40px;"
-    ></div>
+    <!-- Shared Background (grid + ambient glow) -->
+    <PageBackdrop />
 
     <!-- Main Content Container -->
     <div class="relative z-10 max-w-7xl mx-auto">
@@ -36,6 +33,7 @@
 </template>
 
 <script setup>
+import PageBackdrop from '~/components/PageBackdrop.vue'
 import HeroSection from '~/components/sections/HeroSection.vue'
 import AboutSection from '~/components/sections/AboutSection.vue'
 import ProcessSection from '~/components/sections/ProcessSection.vue'

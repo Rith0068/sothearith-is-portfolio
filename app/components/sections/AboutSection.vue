@@ -6,7 +6,6 @@
       :class="{ 'is-visible': isVisible }"
     >
         <h2 class="font-bold uppercase tracking-tight text-3xl sm:text-4xl lg:text-5xl text-white">
-          <span class="text-green-400">1</span>{{ ' ' }}
           <TypeUp text="About" :show="isVisible" />
         </h2>
 

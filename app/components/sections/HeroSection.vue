@@ -42,7 +42,7 @@
               </span>
               <span class="type-mask type-mask--block">
                 <span class="type-line">
-                  SoTheaRith
+                  <span class="neon-flicker">SoTheaRith</span>
                   <span class="absolute -bottom-1 left-0 w-1/2 h-[3px] bg-gradient-to-r from-green-400 to-transparent"></span>
                 </span>
               </span>
@@ -169,6 +169,59 @@ const { target: heroRef, isVisible } = useReveal()
   }
 }
 
+/* Neon tube: starts off (dark), flickers like a fluorescent starting up, then stays lit */
+.neon-flicker {
+  display: inline-block;
+  animation:
+    neon-flicker 1.5s steps(1, end) 1.1s both,
+    neon-glow 2.8s ease-in-out 2.6s infinite;
+}
+
+@keyframes neon-flicker {
+  0%,
+  9%,
+  14%,
+  24%,
+  26%,
+  35%,
+  37%,
+  43%,
+  45% {
+    opacity: 0.08;
+    text-shadow: none;
+  }
+  5%,
+  12%,
+  22%,
+  33%,
+  41%,
+  52%,
+  100% {
+    opacity: 1;
+    text-shadow:
+      0 0 6px rgba(74, 222, 128, 0.9),
+      0 0 22px rgba(74, 222, 128, 0.55),
+      0 0 48px rgba(74, 222, 128, 0.3);
+  }
+}
+
+/* Steady glow pulse once the tube is lit */
+@keyframes neon-glow {
+  0%,
+  100% {
+    text-shadow:
+      0 0 6px rgba(74, 222, 128, 0.9),
+      0 0 22px rgba(74, 222, 128, 0.55),
+      0 0 48px rgba(74, 222, 128, 0.3);
+  }
+  50% {
+    text-shadow:
+      0 0 8px rgba(74, 222, 128, 0.75),
+      0 0 30px rgba(74, 222, 128, 0.4),
+      0 0 60px rgba(74, 222, 128, 0.2);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .float-photo {
     animation: none;
@@ -176,6 +229,15 @@ const { target: heroRef, isVisible } = useReveal()
 
   .cursor-blink {
     animation: none;
+  }
+
+  .neon-flicker {
+    animation: none;
+    opacity: 1;
+    text-shadow:
+      0 0 6px rgba(74, 222, 128, 0.9),
+      0 0 22px rgba(74, 222, 128, 0.55),
+      0 0 48px rgba(74, 222, 128, 0.3);
   }
 }
 </style>

@@ -4,7 +4,6 @@
       class="reveal reveal-left font-bold uppercase tracking-tight text-3xl sm:text-4xl lg:text-5xl text-white"
       :class="{ 'is-visible': isVisible }"
     >
-      <span class="text-green-400">3</span>{{ ' ' }}
       <TypeUp text="Selected Work" :show="isVisible" />
     </h2>
 
@@ -13,7 +12,7 @@
         v-for="(project, i) in projects"
         v-tilt="{ max: 5, scale: 1.01, lift: 5 }"
         :key="project.title"
-        class="reveal reveal-up project-card relative flex flex-col justify-between gap-3.5 rounded-xl border border-dashed border-green-500/40 bg-[#0d1117]/80 backdrop-blur-sm p-6 sm:p-7 transition-all duration-300 hover:border-green-400"
+        class="reveal reveal-up project-card group relative flex flex-col justify-between gap-3.5 rounded-xl border border-dashed border-green-500/40 bg-[#0d1117]/80 backdrop-blur-sm p-6 sm:p-7 transition-all duration-300 hover:border-green-400"
         :class="{ 'is-visible': isVisible }"
         :style="{ '--reveal-delay': `${i * 70}ms` }"
       >
@@ -42,6 +41,7 @@
               target="_blank"
               rel="noopener noreferrer"
               class="inline-flex items-center gap-2 text-green-400 hover:text-green-300 transition-colors group"
+              @click.stop
             >
               <span class="group-hover:underline underline-offset-4">{{ project.title }}</span>
               <svg class="w-4 h-4 opacity-70 transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
@@ -73,56 +73,9 @@
 </template>
 
 <script setup>
+import projectsData from '~/data/projects.json'
+
 const { target: workRef, isVisible } = useReveal()
 
-const projects = [
-  {
-    year: "2026",
-    title: "Smart Locker System",
-    description:
-      "A full-stack smart locker platform on Laravel 13 with role-based access control. Admins manage the locker fleet, locations and maintenance records, while members reserve, use and release lockers and review their own access history through a dedicated dashboard.",
-    tags: ["Laravel", "PHP 8.3", "Blade", "Tailwind CSS", "MySQL"],
-    link: "https://github.com/Rith0068/smart-locker-system",
-  },
-  {
-    year: "2026",
-    title: "Cambodian Craft Beer Crown",
-    description:
-      "Built the event platform for Cambodia's premier craft beer competition — an 11-brewery lineup, the full event timetable, results and award tracking for the 2026 crown, delivered in a dark, fully responsive Tailwind interface.",
-    tags: ["Nuxt.js", "Tailwind CSS", "Vercel"],
-    link: "https://cambodian-craft-beer-crown-playgrou-wheat.vercel.app/",
-  },
-  {
-    year: "2026",
-    title: "AI Interview Practice Platform",
-    description:
-      "Helps job seekers prepare end-to-end: the app parses a resume, collects the target job description, then generates a personalized AI-powered mock interview session with tailored questions and feedback — all inside a clean, responsive interface.",
-    tags: ["Nuxt.js", "Tailwind CSS", "Vercel"],
-    link: "https://project-wamd-interview.vercel.app/",
-  },
-  {
-    year: "2026",
-    title: "People Solution",
-    description:
-      "A full-stack people-management platform pairing a responsive Nuxt.js frontend with a Node.js Strapi backend API. Structured with typed content models and a clean REST layer so records stay consistent and the interface scales as the dataset grows.",
-    tags: ["Nuxt.js", "Tailwind CSS", "Node.js", "Strapi"],
-    link: "https://github.com/Rith0068/people-solution-front-end",
-  },
-  {
-    year: "2026",
-    title: "Jinglong Rental Management System",
-    description:
-      "A rental management system built with Laravel — structured with Eloquent models, migrations, routes and Blade views to cover listings, tenants and day-to-day rental operations end-to-end.",
-    tags: ["Laravel", "PHP", "MySQL", "Blade"],
-    link: "https://github.com/Rith0068/jinglong-rental-management-system",
-  },
-  {
-    year: "2026",
-    title: "Sneat Phone System",
-    description:
-      "A phone inventory and sales system built on Laravel with PHP 8.1 and Blade templating, using the Sneat admin interface to manage products, stock and customer orders from a single dashboard.",
-    tags: ["Laravel", "PHP 8.1", "MySQL", "Blade"],
-    link: "https://github.com/Rith0068/sneat-phone-system",
-  },
-];
+const projects = projectsData
 </script>

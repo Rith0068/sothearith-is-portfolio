@@ -5,7 +5,6 @@
       class="reveal reveal-left font-bold uppercase tracking-tight text-3xl sm:text-4xl lg:text-5xl text-white"
       :class="{ 'is-visible': isVisible }"
     >
-      <span class="text-green-400">4</span>{{ ' ' }}
       <TypeUp text="Journey" :show="isVisible" />
     </h2>
 
