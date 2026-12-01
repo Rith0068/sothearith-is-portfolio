@@ -1,11 +1,14 @@
 <script setup>
-import Header from './components/header.vue';
-import Footer from './components/footer.vue';
+import Header from './components/header.vue'
+import Footer from './components/footer.vue'
 </script>
+
 <template>
-  <Header />
-  <div class="scroll-smooth px-4 sm:px-8 md:px-16 lg:px-32 xl:px-50">
-    <NuxtPage />
+  <div class="min-h-screen flex flex-col">
+    <Header />
+    <div class="flex-1">
+      <NuxtPage />
+    </div>
+    <Footer />
   </div>
-  <Footer />
 </template>

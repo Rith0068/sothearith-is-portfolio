@@ -18,7 +18,7 @@ export default defineNuxtConfig({
           content:
             'Portfolio of Koem SoTheaRith, a Full Stack Developer in Phnom Penh, Cambodia building fast, scalable, and user-friendly web applications with Nuxt.js, Vue.js, Laravel, PHP, and MySQL.'
         },
-        { name: 'theme-color', content: '#000000' },
+        { name: 'theme-color', content: '#faf3ef' },
         { property: 'og:title', content: 'Koem SoTheaRith — Full Stack Developer' },
         {
           property: 'og:description',
@@ -34,11 +34,7 @@ export default defineNuxtConfig({
         { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: 'anonymous' },
         {
           rel: 'stylesheet',
-          href: 'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap'
-        },
-        {
-          rel: 'stylesheet',
-          href: 'https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css'
+          href: 'https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400..700;1,400..700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap'
         }
       ]
     }

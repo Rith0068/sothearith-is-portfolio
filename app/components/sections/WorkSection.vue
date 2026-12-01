@@ -1,75 +1,81 @@
 <template>
-  <div ref="workRef" class="flex flex-col gap-8">
-    <h2
-      class="reveal reveal-left font-bold uppercase tracking-tight text-3xl sm:text-4xl lg:text-5xl text-white"
-      :class="{ 'is-visible': isVisible }"
-    >
-      <TypeUp text="Selected Work" :show="isVisible" />
-    </h2>
+  <section id="work" ref="workRef" class="relative text-cream py-16 sm:py-20 lg:py-28">
+    <div class="shell" :class="{ 'is-visible': isVisible }">
 
-    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
-      <article
-        v-for="(project, i) in projects"
-        v-tilt="{ max: 5, scale: 1.01, lift: 5 }"
-        :key="project.title"
-        class="reveal reveal-up project-card group relative flex flex-col justify-between gap-3.5 rounded-xl border border-dashed border-green-500/40 bg-[#0d1117]/80 backdrop-blur-sm p-6 sm:p-7 transition-all duration-300 hover:border-green-400"
-        :class="{ 'is-visible': isVisible }"
-        :style="{ '--reveal-delay': `${i * 70}ms` }"
-      >
-        <!-- Decorative Corner Accent Crosses -->
-        <span class="absolute -top-1 -left-1 text-green-400/80 font-mono text-[10px] select-none">+</span>
-        <span class="absolute -top-1 -right-1 text-green-400/80 font-mono text-[10px] select-none">+</span>
-        <span class="absolute -bottom-1 -left-1 text-green-400/80 font-mono text-[10px] select-none">+</span>
-        <span class="absolute -bottom-1 -right-1 text-green-400/80 font-mono text-[10px] select-none">+</span>
+      <!-- Section head -->
+      <div class="reveal flex items-center justify-between gap-4 border-b border-line pb-4">
+        <p class="eyebrow text-ink-soft">03 — Selected Work</p>
+        <p class="eyebrow text-ink-soft">{{ projects.length }} projects · 2026</p>
+      </div>
 
-        <div class="flex flex-col gap-2.5">
-          <!-- Header info -->
-          <div class="flex items-center justify-between w-full">
-            <span class="font-mono text-[11px] tracking-widest uppercase text-gray-500">
-              FRAME — {{ String(i + 1).padStart(2, '0') }}
-            </span>
-            <span class="font-mono text-xs px-2.5 py-0.5 rounded-full bg-green-500/10 border border-green-500/30 text-green-400 shadow-[0_0_10px_rgba(74,222,128,0.15)]">
-              {{ project.year }}
-            </span>
-          </div>
-
-          <!-- Title -->
-          <h3 class="font-bold text-2xl leading-snug">
-            <a
-              v-if="project.link"
-              :href="project.link"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="inline-flex items-center gap-2 text-green-400 hover:text-green-300 transition-colors group"
-              @click.stop
-            >
-              <span class="group-hover:underline underline-offset-4">{{ project.title }}</span>
-              <svg class="w-4 h-4 opacity-70 transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-              </svg>
-            </a>
-            <span v-else class="text-green-400">{{ project.title }}</span>
-          </h3>
-
-          <!-- Description -->
-          <p class="text-gray-400 text-[15px] leading-relaxed">
-            {{ project.description }}
-          </p>
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-16 pt-10 sm:pt-14">
+        <div class="lg:col-span-7 reveal reveal-left">
+          <h2 class="display text-[clamp(2.6rem,5.6vw,5.25rem)] text-cream">
+            Things I've<br>shipped<span class="text-accent">.</span>
+          </h2>
         </div>
+        <p class="lg:col-span-5 lg:pt-4 max-w-md text-ink-soft text-sm sm:text-base leading-relaxed reveal reveal-right">
+          Full-stack products, event platforms, and management systems — built end-to-end with Laravel, Nuxt.js, and modern databases.
+        </p>
+      </div>
 
-        <!-- Tech Tags -->
-        <div class="flex flex-wrap gap-2 pt-2 border-t border-gray-800/80 mt-2">
-          <span
-            v-for="tag in project.tags"
-            :key="tag"
-            class="font-mono text-xs text-gray-400 bg-gray-900/60 border border-gray-700/60 rounded-md px-2.5 py-1 transition-colors duration-200 hover:border-green-400/50 hover:text-green-300"
+      <!-- Catalog -->
+      <ol class="mt-10 sm:mt-14 border-b border-line reveal reveal-up">
+        <li v-for="(project, i) in projects" :key="project.title">
+          <a
+            :href="project.link"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="group block border-t border-line transition-colors duration-500 hover:border-accent"
           >
-            #{{ tag }}
-          </span>
-        </div>
-      </article>
+            <div class="grid grid-cols-[2rem_1fr_auto] sm:grid-cols-[3.5rem_1fr_auto] gap-4 sm:gap-8 py-6 sm:py-8">
+              <span class="font-mono text-[11px] tracking-[0.14em] text-ink-soft pt-2 transition-colors duration-300 group-hover:text-accent">
+                {{ String(i + 1).padStart(2, '0') }}
+              </span>
+
+              <div class="min-w-0">
+                <h3 class="display text-2xl sm:text-3xl lg:text-[2.35rem] leading-[1.05] text-cream transition-colors duration-300 group-hover:text-accent">
+                  {{ project.title }}
+                </h3>
+
+                <p class="mt-2.5 max-w-2xl text-ink-soft text-sm leading-relaxed">
+                  {{ project.description }}
+                </p>
+
+                <div class="mt-4 flex flex-wrap items-center gap-x-2 gap-y-1.5">
+                  <span
+                    v-for="(tag, t) in project.tags"
+                    :key="tag"
+                    class="font-mono text-[10px] tracking-[0.12em] uppercase text-ink-soft"
+                  >
+                    {{ tag }}<span v-if="t < project.tags.length - 1" class="text-line-strong pl-2" aria-hidden="true">/</span>
+                  </span>
+                </div>
+              </div>
+
+              <div class="flex flex-col items-end justify-between gap-4 pt-1.5">
+                <span class="font-mono text-[11px] tracking-[0.12em] text-ink-soft">{{ project.year }}</span>
+                <span class="font-mono text-lg text-cream link-arrow" aria-hidden="true">↗</span>
+              </div>
+            </div>
+          </a>
+        </li>
+      </ol>
+
+      <div class="mt-8 flex flex-wrap items-center justify-between gap-4">
+        <p class="eyebrow text-ink-soft">More repositories on GitHub</p>
+        <a
+          href="https://github.com/Rith0068"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="group inline-flex items-center gap-2 border border-cream px-5 py-3 font-mono text-[11px] tracking-[0.16em] uppercase text-cream transition-colors duration-300 hover:bg-cream hover:text-ink"
+        >
+          github.com/Rith0068
+          <span class="link-arrow" aria-hidden="true">↗</span>
+        </a>
+      </div>
     </div>
-  </div>
+  </section>
 </template>
 
 <script setup>

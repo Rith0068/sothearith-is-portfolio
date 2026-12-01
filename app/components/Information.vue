@@ -1,43 +1,25 @@
 <template>
-  <div class="quick-info-container relative grid grid-cols-2 sm:grid-cols-4 gap-4 py-4 px-4 sm:px-6 w-full sm:w-fit border border-dashed border-green-500/40 rounded-xl bg-[#0d1117]/80 backdrop-blur-sm transition-all duration-300 hover:border-green-400">
-    <!-- Decorative Corner Crosses -->
-    <span class="absolute -top-1 -left-1 text-green-400/80 font-mono text-[10px] select-none">+</span>
-    <span class="absolute -top-1 -right-1 text-green-400/80 font-mono text-[10px] select-none">+</span>
-    <span class="absolute -bottom-1 -left-1 text-green-400/80 font-mono text-[10px] select-none">+</span>
-    <span class="absolute -bottom-1 -right-1 text-green-400/80 font-mono text-[10px] select-none">+</span>
-
+  <dl class="grid grid-cols-2 gap-px bg-line border border-line">
     <div
       v-for="info in quickInfo"
       :key="info.title"
-      class="flex flex-col min-w-0 group"
+      class="bg-ink px-4 sm:px-5 py-4 group"
     >
-      <span class="text-gray-500 text-xs font-mono tracking-widest uppercase mb-1 transition-colors duration-200 group-hover:text-green-400">
+      <dt class="eyebrow text-ink-soft transition-colors duration-300 group-hover:text-accent">
         {{ info.title }}
-      </span>
-      <p class="text-gray-200 text-sm sm:text-base font-medium break-words group-hover:text-white transition-colors duration-200">
+      </dt>
+      <dd class="mt-1.5 text-sm text-cream break-words">
         {{ info.value }}
-      </p>
+      </dd>
     </div>
-  </div>
+  </dl>
 </template>
 
 <script setup>
 const quickInfo = [
-  {
-    title: "EMAIL",
-    value: "sothearithkoem@gmail.com",
-  },
-  {
-    title: "TELEGRAM",
-    value: "@Shikichirih",
-  },
-  {
-    title: "RESPONSE TIME",
-    value: "Within 12 Hours",
-  },
-  {
-    title: "TIMEZONE",
-    value: "ICT (UTC+7)",
-  },
-];
+  { title: 'Response time', value: 'Within 12 hours' },
+  { title: 'Timezone', value: 'ICT (UTC+7)' },
+  { title: 'Languages', value: 'Khmer · English' },
+  { title: 'Availability', value: 'Internship · Freelance' }
+]
 </script>

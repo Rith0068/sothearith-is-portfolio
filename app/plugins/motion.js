@@ -105,6 +105,45 @@ export default defineNuxtPlugin((nuxtApp) => {
     }
   })
 
+  nuxtApp.vueApp.directive('scroll-zoom', {
+    mounted(el, binding) {
+      if (prefersReducedMotion()) return
+
+      // min = scale when the section is off-center, max = scale when centered
+      const { min = 0.88, max = 1, fade = 0.3 } = binding.value || {}
+      let raf = null
+
+      const render = () => {
+        raf = null
+        const rect = el.getBoundingClientRect()
+        const vh = window.innerHeight
+        const elCenter = rect.top + rect.height / 2
+        const dist = Math.min(Math.abs(elCenter - vh / 2) / (vh * 0.7), 1)
+        el.style.transform = `perspective(1200px) scale(${max - (max - min) * dist})`
+        el.style.opacity = String(1 - fade * dist)
+      }
+
+      const onScroll = () => {
+        if (!raf) raf = requestAnimationFrame(render)
+      }
+
+      el.style.willChange = 'transform, opacity'
+      el.style.transformOrigin = 'center center'
+      render()
+      window.addEventListener('scroll', onScroll, { passive: true })
+      window.addEventListener('resize', onScroll, { passive: true })
+
+      el._zoomCleanup = () => {
+        window.removeEventListener('scroll', onScroll)
+        window.removeEventListener('resize', onScroll)
+        if (raf) cancelAnimationFrame(raf)
+      }
+    },
+    unmounted(el) {
+      el._zoomCleanup?.()
+    }
+  })
+
   nuxtApp.vueApp.directive('mouse-parallax', {
     mounted(el, binding) {
       if (prefersReducedMotion() || isCoarsePointer()) return

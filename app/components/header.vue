@@ -1,67 +1,101 @@
 <template>
-  <header class="top-0 z-50 sticky mt-0 border-b border-gray-500">
-    <div class="relative flex w-full items-center justify-between px-4 sm:px-8 md:px-16 lg:px-32 xl:px-50 bg-black text-white py-2">
+  <header class="sticky top-0 z-50 bg-ink/85 backdrop-blur-md border-b border-line">
+    <div class="shell flex items-center justify-between h-[72px] gap-6">
 
-      <!-- Scroll progress -->
-      <div class="absolute bottom-0 left-0 h-[2px] w-full bg-green-500/15">
-        <div
-          class="h-full origin-left bg-green-400 shadow-[0_0_10px_rgba(74,222,128,0.8)]"
-          :style="{ transform: `scaleX(${progress})` }"
-        ></div>
-      </div>
+      <!-- Brand -->
+      <NuxtLink to="#home" class="flex items-center gap-3 group shrink-0" aria-label="Koem SoTheaRith — back to top">
+        <span class="grid place-items-center w-8 h-8 bg-cream text-ink font-mono text-[10px] tracking-tight transition-colors duration-300 group-hover:bg-accent group-hover:text-cream">
+          KS
+        </span>
+        <span class="hidden sm:block font-mono text-[11px] tracking-[0.18em] uppercase text-cream">
+          Koem SoTheaRith
+        </span>
+      </NuxtLink>
 
-      <!-- Logo -->
-      <div>
-        <NuxtLink to="#home" class="text-sm sm:text-base whitespace-nowrap">
-          <span class="text-green-400 border border-green-500 py-1 px-1">[ KS ]</span>
-          <span class="hidden sm:inline"> KOEM SOTHEARITH</span>
+      <!-- Desktop nav -->
+      <nav class="hidden md:flex items-center gap-7 lg:gap-9" aria-label="Sections">
+        <NuxtLink
+          v-for="item in nav"
+          :key="item.href"
+          :to="item.href"
+          class="font-mono text-[11px] tracking-[0.16em] uppercase text-ink-soft hover:text-accent transition-colors duration-300"
+        >
+          {{ item.label }}
         </NuxtLink>
+      </nav>
+
+      <!-- Right side -->
+      <div class="hidden lg:flex items-center gap-6 shrink-0">
+        <span class="flex items-center gap-2 font-mono text-[11px] tracking-[0.12em] uppercase text-ink-soft">
+          <span class="relative flex h-1.5 w-1.5">
+            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-accent opacity-60"></span>
+            <span class="relative inline-flex rounded-full h-1.5 w-1.5 bg-accent"></span>
+          </span>
+          Open to work
+        </span>
+        <a
+          href="/resume.pdf"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-2 border border-cream px-4 py-2 font-mono text-[11px] tracking-[0.16em] uppercase text-cream transition-colors duration-300 hover:bg-cream hover:text-ink"
+        >
+          Résumé
+          <span aria-hidden="true">↗</span>
+        </a>
       </div>
 
-      <!-- Desktop nav links -->
-      <div class="hidden md:flex gap-6 lg:gap-10 text-base lg:text-lg">
-        <NuxtLink to="#about" class="text-gray-400 hover:text-green-500 hover:border-b">About</NuxtLink>
-        <NuxtLink to="#process" class="text-gray-400 hover:text-green-500 hover:border-b">Process</NuxtLink>
-        <NuxtLink to="#work" class="text-gray-400 hover:text-green-500 hover:border-b">Work</NuxtLink>
-        <NuxtLink to="#journey" class="text-gray-400 hover:text-green-500 hover:border-b">Journey</NuxtLink>
-        <NuxtLink to="#contact" class="text-gray-400 hover:text-green-500 hover:border-b">Contact</NuxtLink>
-      </div>
-
-      <!-- Available for work (desktop only) -->
-      <div class="hidden lg:flex items-center gap-2 text-sm text-gray-300">
-        <span class="bg-green-500 h-2 w-2 rounded-full border border-green-600"></span>
-        Available for work
-      </div>
-
-      <!-- Mobile hamburger button -->
+      <!-- Mobile toggle -->
       <button
-        class="md:hidden flex flex-col gap-1.5 p-2"
+        class="md:hidden flex flex-col justify-center gap-[5px] w-10 h-10 -mr-2"
         @click="isOpen = !isOpen"
         aria-label="Toggle menu"
         :aria-expanded="isOpen"
         aria-controls="mobile-menu"
       >
-        <span class="w-6 h-0.5 bg-green-500 transition-transform" :class="{ 'rotate-45 translate-y-2': isOpen }"></span>
-        <span class="w-6 h-0.5 bg-green-500 transition-opacity" :class="{ 'opacity-0': isOpen }"></span>
-        <span class="w-6 h-0.5 bg-green-500 transition-transform" :class="{ '-rotate-45 -translate-y-2': isOpen }"></span>
+        <span class="h-px w-6 bg-cream transition-transform duration-300" :class="{ 'translate-y-[6px] rotate-45': isOpen }"></span>
+        <span class="h-px w-6 bg-cream transition-opacity duration-300" :class="{ 'opacity-0': isOpen }"></span>
+        <span class="h-px w-6 bg-cream transition-transform duration-300" :class="{ '-translate-y-[6px] -rotate-45': isOpen }"></span>
       </button>
     </div>
 
-    <!-- Mobile dropdown menu -->
-    <Transition name="fade">
-      <div v-if="isOpen" id="mobile-menu" class="md:hidden bg-black text-white flex flex-col px-4 py-4 gap-4 border-t border-gray-800">
-        <NuxtLink to="#about" class="text-gray-400 hover:text-green-500" @click="isOpen = false">About</NuxtLink>
-        <NuxtLink to="#process" class="text-gray-400 hover:text-green-500" @click="isOpen = false">Process</NuxtLink>
-        <NuxtLink to="#work" class="text-gray-400 hover:text-green-500" @click="isOpen = false">Work</NuxtLink>
-        <NuxtLink to="#journey" class="text-gray-400 hover:text-green-500" @click="isOpen = false">Journey</NuxtLink>
-        <NuxtLink to="#contact" class="text-gray-400 hover:text-green-500" @click="isOpen = false">Contact</NuxtLink>
-        <div class="flex items-center gap-2 text-sm text-gray-300 pt-2">
-          <span class="bg-green-500 h-2 w-2 rounded-full border border-green-600"></span>
-          Available for work
-        </div>
+    <!-- Scroll progress -->
+    <div class="absolute bottom-0 left-0 h-px w-full bg-line" aria-hidden="true">
+      <div
+        class="h-full origin-left bg-accent"
+        :style="{ transform: `scaleX(${progress})` }"
+      ></div>
+    </div>
+
+    <!-- Mobile menu -->
+    <Transition name="menu">
+      <div
+        v-if="isOpen"
+        id="mobile-menu"
+        class="md:hidden bg-ink border-t border-line"
+      >
+        <nav class="shell flex flex-col py-6" aria-label="Sections">
+          <NuxtLink
+            v-for="(item, i) in nav"
+            :key="item.href"
+            :to="item.href"
+            class="group flex items-baseline justify-between border-b border-line py-4 last:border-b-0"
+            @click="isOpen = false"
+          >
+            <span class="display text-3xl text-cream group-hover:text-accent transition-colors duration-300">{{ item.label }}</span>
+            <span class="font-mono text-[11px] text-ink-soft">0{{ i + 1 }}</span>
+          </NuxtLink>
+          <a
+            href="/resume.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="mt-6 inline-flex items-center justify-between bg-cream px-4 py-3 font-mono text-[11px] tracking-[0.16em] uppercase text-ink"
+            @click="isOpen = false"
+          >
+            View résumé <span aria-hidden="true">↗</span>
+          </a>
+        </nav>
       </div>
     </Transition>
-
   </header>
 </template>
 
@@ -70,6 +104,14 @@ import { ref, onMounted, onBeforeUnmount } from 'vue'
 
 const isOpen = ref(false)
 const progress = ref(0)
+
+const nav = [
+  { label: 'About', href: '#about' },
+  { label: 'Process', href: '#process' },
+  { label: 'Work', href: '#work' },
+  { label: 'Journey', href: '#journey' },
+  { label: 'Contact', href: '#contact' }
+]
 
 let raf = null
 
@@ -97,12 +139,13 @@ onBeforeUnmount(() => {
 </script>
 
 <style scoped>
-.fade-enter-active,
-.fade-leave-active {
-  transition: opacity 0.2s ease;
+.menu-enter-active,
+.menu-leave-active {
+  transition: opacity 0.25s ease, transform 0.25s ease;
 }
-.fade-enter-from,
-.fade-leave-to {
+.menu-enter-from,
+.menu-leave-to {
   opacity: 0;
+  transform: translateY(-8px);
 }
 </style>

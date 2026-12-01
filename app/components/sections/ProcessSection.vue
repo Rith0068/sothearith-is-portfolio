@@ -1,52 +1,54 @@
 <template>
-  <div ref="processRef" class="flex flex-col gap-8">
-    <!-- Header -->
-    <h2
-      class="reveal reveal-left font-bold uppercase tracking-tight text-3xl sm:text-4xl lg:text-5xl text-white"
-      :class="{ 'is-visible': isVisible }"
-    >
-      <TypeUp text="How I Work" :show="isVisible" />
-    </h2>
+  <section id="process" ref="processRef" class="relative text-cream py-16 sm:py-20 lg:py-28 border-y border-line">
+    <div class="shell" :class="{ 'is-visible': isVisible }">
 
-    <!-- Process Cards Grid -->
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-      <div
-        v-for="(item, i) in process"
-        :key="item.step"
-        class="reveal reveal-up process-card relative flex flex-col justify-between gap-4 rounded-xl border border-dashed border-green-500/40 bg-[#0d1117]/80 backdrop-blur-sm p-6 sm:p-7 transition-all duration-300 hover:-translate-y-1.5 hover:border-green-400 group"
-        :class="{ 'is-visible': isVisible }"
-        :style="{ '--reveal-delay': `${i * 90}ms` }"
-      >
-        <!-- Decorative Corner Crosses -->
-        <span class="absolute -top-1 -left-1 text-green-400/80 font-mono text-[10px] select-none">+</span>
-        <span class="absolute -top-1 -right-1 text-green-400/80 font-mono text-[10px] select-none">+</span>
-        <span class="absolute -bottom-1 -left-1 text-green-400/80 font-mono text-[10px] select-none">+</span>
-        <span class="absolute -bottom-1 -right-1 text-green-400/80 font-mono text-[10px] select-none">+</span>
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16">
 
-        <div class="flex flex-col gap-3">
-          <!-- Step Badge Header -->
-          <div class="flex items-center justify-between w-full">
-            <span class="font-mono text-xs px-3 py-1 rounded-full bg-green-500/10 border border-green-500/30 text-green-400 font-semibold shadow-[0_0_10px_rgba(74,222,128,0.15)]">
-              // {{ item.step }}
-            </span>
-            <span class="font-mono text-[11px] tracking-widest text-gray-500 uppercase">
-              PROC — {{ String(i + 1).padStart(2, '0') }}
-            </span>
+        <!-- Sticky heading -->
+        <div class="lg:col-span-4 lg:sticky lg:top-28 self-start reveal reveal-left">
+          <div class="border-b border-line pb-4">
+            <p class="eyebrow text-ink-soft">02 — Process</p>
           </div>
-
-          <!-- Title -->
-          <h3 class="text-xl font-bold text-gray-100 group-hover:text-green-400 transition-colors duration-200 mt-2">
-            {{ item.title }}
-          </h3>
-
-          <!-- Description -->
-          <p class="text-sm sm:text-base text-gray-400 font-normal leading-relaxed">
-            {{ item.text }}
+          <h2 class="display mt-6 text-[clamp(2.6rem,5vw,4.75rem)] text-cream">
+            How I work<span class="text-accent">.</span>
+          </h2>
+          <p class="mt-5 max-w-sm text-ink-soft text-sm sm:text-base leading-relaxed">
+            A simple loop: understand the problem, build the right thing, then keep raising the bar.
           </p>
+        </div>
+
+        <!-- Numbered list -->
+        <div class="lg:col-span-8 reveal reveal-up" style="--reveal-delay: 100ms">
+          <ol class="border-b border-line">
+            <li
+              v-for="(item, i) in process"
+              :key="item.step"
+              class="group border-t border-line transition-colors duration-500 hover:border-accent"
+            >
+              <div class="grid grid-cols-[auto_1fr] gap-5 sm:gap-10 py-7 sm:py-9">
+                <span class="font-mono text-[11px] tracking-[0.14em] text-ink-soft pt-1.5 transition-colors duration-300 group-hover:text-accent">
+                  {{ item.step }}
+                </span>
+                <div class="grid sm:grid-cols-[1fr_1.05fr] gap-3 sm:gap-10 items-start">
+                  <h3 class="display text-2xl sm:text-3xl lg:text-[2.5rem] text-cream transition-colors duration-300 group-hover:text-accent">
+                    {{ item.title }}
+                  </h3>
+                  <p class="text-ink-soft text-sm sm:text-base leading-relaxed sm:pt-1.5">
+                    {{ item.text }}
+                  </p>
+                </div>
+              </div>
+            </li>
+          </ol>
+
+          <div class="mt-8 flex items-center justify-between border-t border-line pt-4">
+            <span class="eyebrow text-ink-soft">The loop continues</span>
+            <span class="font-mono text-[11px] text-ink-soft">03 steps</span>
+          </div>
         </div>
       </div>
     </div>
-  </div>
+  </section>
 </template>
 
 <script setup>
@@ -54,19 +56,19 @@ const { target: processRef, isVisible } = useReveal()
 
 const process = [
   {
-    step: "01 / Design",
-    title: "Plan before building",
-    text: "I start every project by understanding its goals and designing the user experience before writing code. Careful planning helps me create applications that are intuitive, maintainable, and aligned with users' needs."
+    step: '01',
+    title: 'Plan before building',
+    text: 'I start by understanding the goal and designing the experience before writing code, so what ships is intuitive, maintainable, and aligned with what people actually need.'
   },
   {
-    step: "02 / Develop",
-    title: "Build scalable solutions",
-    text: "I enjoy developing both frontend and backend systems, with a strong interest in business logic and database design. I focus on building responsive, secure, and scalable web applications using modern technologies and development practices."
+    step: '02',
+    title: 'Build scalable solutions',
+    text: 'I work across frontend and backend, with a focus on business logic, database design, and responsive, secure interfaces that hold up as the product grows.'
   },
   {
-    step: "03 / Grow",
-    title: "Learn without limits",
-    text: "I continuously challenge myself to learn new frameworks, mobile development, and cybersecurity concepts. I believe that learning from experienced developers is one of the best ways to grow and become a better Full Stack Developer every day."
+    step: '03',
+    title: 'Learn without limits',
+    text: 'I keep stretching into new frameworks, mobile development, and security — and I value code review from experienced developers as the fastest way to grow.'
   }
-];
+]
 </script>

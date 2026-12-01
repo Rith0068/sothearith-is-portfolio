@@ -2,65 +2,60 @@
 
 /* ==========================================================================
    THEME TOKENS
-   Change the values in :root to restyle the whole site from one place.
-   The Tailwind `green-*` classes used across the app are aliased to the
-   `--brand-*` tokens below, so editing the brand colors re-colors every page.
+   Editorial, print-inspired layout on a near-black canvas: warm off-white
+   type, hairline rules, one red accent, and the falling sakura backdrop.
    ========================================================================== */
 :root {
-  /* Brand / accent */
-  --brand-300: #86efac;
-  --brand-400: #4ade80;
-  --brand-500: #22c55e;
-  --brand-600: #16a34a;
-  --brand-rgb: 74 222 128;
-
-  /* Base palette */
-  --bg: #000000;
-  --surface: #0d1117;
-  --surface-soft: rgb(13 17 23 / 0.8);
-  --text: #f3f4f6;
-  --text-muted: #9ca3af;
-  --text-subtle: #6b7280;
+  --cream: #f5efe9;
+  --paper: #0b0b0c;
+  --sand: #141414;
+  --ink: #050505;
+  --ink-soft: #a7a29c;
+  --accent: #e8401c;
+  --line: rgb(245 239 233 / 0.14);
+  --line-strong: rgb(245 239 233 / 0.3);
+  --line-light: rgb(245 239 233 / 0.14);
 }
 
 @theme inline {
   /* Typography */
-  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
-  --font-display: "Space Grotesk", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Instrument Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-display: "Instrument Serif", "Iowan Old Style", Georgia, "Times New Roman", serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  /* Semantic color utilities: bg-background, bg-surface, text-foreground, ... */
-  --color-background: var(--bg);
-  --color-surface: var(--surface);
-  --color-surface-soft: var(--surface-soft);
-  --color-foreground: var(--text);
-  --color-muted: var(--text-muted);
-  --color-subtle: var(--text-subtle);
-
-  /* Brand scale: bg-brand-400, text-brand-500, border-brand-400, ... */
-  --color-brand-300: var(--brand-300);
-  --color-brand-400: var(--brand-400);
-  --color-brand-500: var(--brand-500);
-  --color-brand-600: var(--brand-600);
-
-  /* Alias the existing green-* utilities to the brand tokens so the whole
-     page follows the theme without editing every component. */
-  --color-green-300: var(--brand-300);
-  --color-green-400: var(--brand-400);
-  --color-green-500: var(--brand-500);
-  --color-green-600: var(--brand-600);
+  /* Colors: bg-ink, text-cream, border-line, text-accent, ... */
+  --color-cream: var(--cream);
+  --color-paper: var(--paper);
+  --color-sand: var(--sand);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-accent: var(--accent);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-line-light: var(--line-light);
 }
 
 /* Base element styles (apply to every page) */
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 90px;
+  scroll-padding-top: 92px;
+  scrollbar-width: none;
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+  display: none;
 }
 
 body {
-  background-color: var(--bg);
-  color: var(--text);
+  background-color: var(--ink);
+  color: var(--cream);
   font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
 }
 
 h1,
@@ -70,40 +65,77 @@ h4,
 h5,
 h6 {
   font-family: var(--font-display);
+  font-weight: 400;
 }
 
 ::selection {
-  background-color: var(--brand-400);
-  color: var(--bg);
+  background-color: var(--accent);
+  color: var(--ink);
 }
 
-/* Glowing card frames share one subtle shadow (color follows --brand-rgb) */
-.photo-card,
-.process-card,
-.journey-card,
-.project-card,
-.role-container,
-.quick-info-container {
-  box-shadow: 0 0 20px -5px rgb(var(--brand-rgb) / 0.15), inset 0 0 15px -5px rgb(var(--brand-rgb) / 0.05);
+/* --------------------------------------------------------------------------
+   Editorial primitives
+   -------------------------------------------------------------------------- */
+.shell {
+  width: 100%;
+  max-width: 1560px;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 5vw, 5rem);
 }
 
-.photo-card:hover,
-.process-card:hover,
-.journey-card:hover,
-.project-card:hover,
-.role-container:hover,
-.quick-info-container:hover {
-  box-shadow: 0 0 35px 2px rgb(var(--brand-rgb) / 0.35), inset 0 0 20px -2px rgb(var(--brand-rgb) / 0.1);
+.display {
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: -0.035em;
+  line-height: 0.92;
 }
 
-/* Scroll-reveal, used by every section via useReveal().
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.rule {
+  height: 1px;
+  width: 100%;
+  background-color: var(--line);
+}
+
+/* Hairline that draws itself in when its reveal container becomes visible. */
+.line-grow {
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 1.1s cubic-bezier(0.16, 1, 0.3, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+.is-visible .line-grow,
+.line-grow.is-visible {
+  transform: scaleX(1);
+}
+
+/* Arrow that nudges right on hover of its row. */
+.link-arrow {
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.group:hover .link-arrow {
+  transform: translate(0.25rem, -0.25rem);
+}
+
+/* --------------------------------------------------------------------------
+   Scroll reveal (used by every section via useReveal())
    Content stays in the layout (only opacity/transform change) so sections
-   never collapse and shift the page while they are still hidden. */
+   never collapse and shift the page while they are still hidden.
+   -------------------------------------------------------------------------- */
 .reveal {
   opacity: 0;
   transition:
-    opacity 0.7s ease,
-    transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    opacity 0.8s ease,
+    transform 1s cubic-bezier(0.16, 1, 0.3, 1);
   transition-delay: var(--reveal-delay, 0ms);
 }
 
@@ -116,18 +148,19 @@ h6 {
 }
 
 .reveal-up {
-  transform: translate3d(0, 24px, 0);
+  transform: translate3d(0, 26px, 0);
 }
 
-.reveal.is-visible {
+.reveal.is-visible,
+.is-visible .reveal {
   opacity: 1;
   transform: none;
 }
 
-/* Bold type-up text reveal. Words are wrapped in overflow-hidden masks and
-   slide up from below, staggered per word. Triggered by the same `is-visible`
-   state as the scroll-reveal system: pass it to <TypeUp :show="..."> or rely
-   on an `.is-visible` ancestor. */
+/* --------------------------------------------------------------------------
+   Masked line reveal (hero + section headings).
+   Lines slide up from behind an overflow mask, staggered per line.
+   -------------------------------------------------------------------------- */
 .type-words {
   display: inline;
 }
@@ -137,13 +170,10 @@ h6 {
   display: inline-block;
   overflow: hidden;
   vertical-align: bottom;
-  /* Extra room so tall glyphs never get clipped by the mask, with negative
-     margins keeping the layout (line height) unchanged. */
   padding-top: 0.12em;
   margin-top: -0.12em;
   padding-bottom: 0.12em;
   margin-bottom: -0.12em;
-  /* Word spacing: adjacent masks render without whitespace between them. */
   margin-right: 0.28em;
 }
 
@@ -151,7 +181,6 @@ h6 {
   margin-right: 0;
 }
 
-/* Full-width line variant: forces each masked line onto its own row. */
 .type-mask--block {
   display: block;
   margin-right: 0;
@@ -168,7 +197,7 @@ h6 {
   transform: translate3d(0, 112%, 0);
   transition:
     opacity 0.45s ease,
-    transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    transform 0.95s cubic-bezier(0.22, 1, 0.36, 1);
   transition-delay: calc(var(--type-base, 80ms) + var(--type-i, 0) * 90ms);
   will-change: transform, opacity;
 }
@@ -179,12 +208,36 @@ h6 {
   transform: none;
 }
 
+/* --------------------------------------------------------------------------
+   Ambience: fine grain over the dark canvas.
+   -------------------------------------------------------------------------- */
+.grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
+  opacity: 0.35;
+  mix-blend-mode: soft-light;
+}
+
+/* Underline link used in body copy and contact rows. */
+.underline-sweep {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  background-size: 0% 1px;
+  transition: background-size 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.underline-sweep:hover,
+.group:hover .underline-sweep {
+  background-size: 100% 1px;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
 
-  .reveal {
+  .reveal,
+  .line-grow {
     opacity: 1;
     transform: none;
     transition: none;
@@ -193,6 +246,11 @@ h6 {
   .type-line {
     opacity: 1;
     transform: none;
+    transition: none;
+  }
+
+  .link-arrow,
+  .underline-sweep {
     transition: none;
   }
 }
