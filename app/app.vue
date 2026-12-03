@@ -13,7 +13,7 @@ useHead({
     {
       key: 'theme-color',
       name: 'theme-color',
-      content: computed(() => (isLight.value ? '#faf3ef' : '#050505'))
+      content: computed(() => (isLight.value ? '#f7ddd3' : '#0a0709'))
     }
   ]
 })

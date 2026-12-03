@@ -5,7 +5,7 @@
       <!-- Section head -->
       <div class="reveal flex items-center justify-between gap-4 border-b border-line pb-4">
         <p class="eyebrow text-ink-soft">03 — Selected Work</p>
-        <p class="eyebrow text-ink-soft">{{ projects.length }} projects · 2026</p>
+        <p class="eyebrow text-ink-soft">{{ filteredProjects.length }} / {{ projects.length }} projects · 2026</p>
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-16 pt-10 sm:pt-14">
@@ -19,9 +19,23 @@
         </p>
       </div>
 
+      <div class="mt-10 sm:mt-14 flex flex-wrap items-end justify-between gap-4 border-t border-line pt-4 reveal reveal-up">
+        <label for="project-search" class="eyebrow text-ink-soft">Search projects</label>
+        <input
+          id="project-search"
+          v-model="query"
+          type="search"
+          placeholder="Type to filter"
+          class="w-full max-w-xs border border-line bg-transparent px-4 py-3 font-mono text-[11px] tracking-[0.16em] uppercase text-cream placeholder:text-ink-soft/60 transition-colors duration-300 focus:border-accent focus:outline-none"
+        >
+      </div>
+
       <!-- Catalog -->
-      <ol class="mt-10 sm:mt-14 border-b border-line reveal reveal-up">
-        <li v-for="(project, i) in projects" :key="project.title">
+      <ol class="mt-6 sm:mt-8 border-b border-line reveal reveal-up">
+        <li v-if="!filteredProjects.length" class="border-t border-line py-10 text-sm text-ink-soft">
+          No projects match “{{ query }}”.
+        </li>
+        <li v-for="(project, i) in filteredProjects" :key="project.title">
           <a
             :href="project.link"
             target="_blank"
@@ -83,5 +97,29 @@ import projectsData from '~/data/projects.json'
 
 const { target: workRef, isVisible } = useReveal()
 
-const projects = projectsData
+const { data: githubProjects } = await useFetch('/api/github-projects', {
+  default: () => [],
+})
+
+const projects = computed(() => {
+  const curatedRepos = new Set(
+    projectsData
+      .map((project) => project.link.match(/github\.com\/[^/]+\/([^/?#]+)/)?.[1])
+      .filter(Boolean)
+  )
+  const extra = (githubProjects.value ?? []).filter((project) => !curatedRepos.has(project.repo))
+  return [...projectsData, ...extra]
+})
+
+const query = ref('')
+const filteredProjects = computed(() => {
+  const q = query.value.trim().toLowerCase()
+  if (!q) return projects.value
+  return projects.value.filter((project) =>
+    [project.title, project.description, ...(project.tags ?? [])]
+      .join(' ')
+      .toLowerCase()
+      .includes(q)
+  )
+})
 </script>

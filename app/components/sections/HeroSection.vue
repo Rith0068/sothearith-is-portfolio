@@ -2,7 +2,6 @@
   <section id="home" ref="heroRef" class="relative text-cream overflow-hidden">
     <!-- Warm accent wash -->
     <div class="pointer-events-none absolute -top-52 -right-40 w-[46rem] h-[46rem] rounded-full bg-accent/15 blur-[140px]" aria-hidden="true"></div>
-    <div class="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-ink to-transparent" aria-hidden="true"></div>
 
     <div class="shell relative pt-8 sm:pt-12 lg:pt-16 pb-10" :class="{ 'is-visible': isVisible }">
 
