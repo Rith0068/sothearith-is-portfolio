@@ -14,9 +14,13 @@
 <script setup>
 import { onBeforeUnmount, onMounted, ref } from 'vue'
 
+const { isLight } = useTheme()
+
 const canvas = ref(null)
 const PETAL_COUNT = 60
-const COLORS = ['#ffb7c5', '#ffc8d6', '#ff9fb8', '#f8d7e0']
+const DARK_COLORS = ['#ffb7c5', '#ffc8d6', '#ff9fb8', '#f8d7e0']
+const LIGHT_COLORS = ['#f39ab1', '#eb7f9c', '#f7b3c5', '#e987a2']
+const palette = computed(() => (isLight.value ? LIGHT_COLORS : DARK_COLORS))
 
 let ctx = null
 let width = 0
@@ -38,7 +42,7 @@ function makePetal(anywhereY) {
     rot: Math.random() * Math.PI * 2,
     spin: (Math.random() - 0.5) * 1.5,
     alpha: 0.35 + depth * 0.45,
-    color: COLORS[Math.floor(Math.random() * COLORS.length)],
+    color: Math.floor(Math.random() * palette.value.length),
   }
 }
 
@@ -68,7 +72,7 @@ function draw(now) {
     ctx.translate(p.x, p.y)
     ctx.rotate(p.rot)
     ctx.globalAlpha = p.alpha
-    ctx.fillStyle = p.color
+    ctx.fillStyle = palette.value[p.color]
     // Sakura petal: rounded body with a notch at the top
     const s = p.size
     ctx.beginPath()
@@ -101,9 +105,7 @@ onBeforeUnmount(() => {
 
 <style scoped>
 .sakura-sky {
-  background:
-    radial-gradient(ellipse 70% 45% at 50% 100%, rgb(232 64 28 / 0.12), transparent 70%),
-    radial-gradient(ellipse 60% 40% at 80% 0%, rgb(255 159 184 / 0.1), transparent 70%),
-    linear-gradient(180deg, #050505 0%, #08080a 55%, #120a0c 100%);
+  background: var(--sky);
+  transition: background 0.4s ease;
 }
 </style>

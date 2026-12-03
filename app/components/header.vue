@@ -25,37 +25,80 @@
       </nav>
 
       <!-- Right side -->
-      <div class="hidden lg:flex items-center gap-6 shrink-0">
-        <span class="flex items-center gap-2 font-mono text-[11px] tracking-[0.12em] uppercase text-ink-soft">
-          <span class="relative flex h-1.5 w-1.5">
-            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-accent opacity-60"></span>
-            <span class="relative inline-flex rounded-full h-1.5 w-1.5 bg-accent"></span>
-          </span>
-          Open to work
-        </span>
-        <a
-          href="/resume.pdf"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="inline-flex items-center gap-2 border border-cream px-4 py-2 font-mono text-[11px] tracking-[0.16em] uppercase text-cream transition-colors duration-300 hover:bg-cream hover:text-ink"
+      <div class="flex items-center gap-3 sm:gap-5 shrink-0">
+        <!-- Theme toggle -->
+        <button
+          type="button"
+          class="inline-flex items-center justify-center w-9 h-9 border border-line text-cream transition-colors duration-300 hover:border-accent hover:text-accent focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-accent"
+          :aria-label="isLight ? 'Switch to dark mode' : 'Switch to light mode'"
+          :title="isLight ? 'Switch to dark mode' : 'Switch to light mode'"
+          @click="toggleTheme"
         >
-          Résumé
-          <span aria-hidden="true">↗</span>
-        </a>
-      </div>
+          <Transition name="theme-icon" mode="out-in">
+            <svg
+              v-if="isLight"
+              key="moon"
+              class="w-4 h-4"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+            </svg>
+            <svg
+              v-else
+              key="sun"
+              class="w-4 h-4"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <circle cx="12" cy="12" r="4" />
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+            </svg>
+          </Transition>
+        </button>
 
-      <!-- Mobile toggle -->
-      <button
-        class="md:hidden flex flex-col justify-center gap-[5px] w-10 h-10 -mr-2"
-        @click="isOpen = !isOpen"
-        aria-label="Toggle menu"
-        :aria-expanded="isOpen"
-        aria-controls="mobile-menu"
-      >
-        <span class="h-px w-6 bg-cream transition-transform duration-300" :class="{ 'translate-y-[6px] rotate-45': isOpen }"></span>
-        <span class="h-px w-6 bg-cream transition-opacity duration-300" :class="{ 'opacity-0': isOpen }"></span>
-        <span class="h-px w-6 bg-cream transition-transform duration-300" :class="{ '-translate-y-[6px] -rotate-45': isOpen }"></span>
-      </button>
+        <div class="hidden lg:flex items-center gap-6">
+          <span class="flex items-center gap-2 font-mono text-[11px] tracking-[0.12em] uppercase text-ink-soft">
+            <span class="relative flex h-1.5 w-1.5">
+              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-accent opacity-60"></span>
+              <span class="relative inline-flex rounded-full h-1.5 w-1.5 bg-accent"></span>
+            </span>
+            Open to work
+          </span>
+          <a
+            href="/resume.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-2 border border-cream px-4 py-2 font-mono text-[11px] tracking-[0.16em] uppercase text-cream transition-colors duration-300 hover:bg-cream hover:text-ink"
+          >
+            Résumé
+            <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+
+        <!-- Mobile toggle -->
+        <button
+          class="md:hidden flex flex-col justify-center gap-[5px] w-10 h-10"
+          @click="isOpen = !isOpen"
+          aria-label="Toggle menu"
+          :aria-expanded="isOpen"
+          aria-controls="mobile-menu"
+        >
+          <span class="h-px w-6 bg-cream transition-transform duration-300" :class="{ 'translate-y-[6px] rotate-45': isOpen }"></span>
+          <span class="h-px w-6 bg-cream transition-opacity duration-300" :class="{ 'opacity-0': isOpen }"></span>
+          <span class="h-px w-6 bg-cream transition-transform duration-300" :class="{ '-translate-y-[6px] -rotate-45': isOpen }"></span>
+        </button>
+      </div>
     </div>
 
     <!-- Scroll progress -->
@@ -102,6 +145,8 @@
 <script setup>
 import { ref, onMounted, onBeforeUnmount } from 'vue'
 
+const { isLight, toggleTheme } = useTheme()
+
 const isOpen = ref(false)
 const progress = ref(0)
 
@@ -147,5 +192,20 @@ onBeforeUnmount(() => {
 .menu-leave-to {
   opacity: 0;
   transform: translateY(-8px);
+}
+
+.theme-icon-enter-active,
+.theme-icon-leave-active {
+  transition: opacity 0.2s ease, transform 0.3s ease;
+}
+
+.theme-icon-enter-from {
+  opacity: 0;
+  transform: rotate(-90deg) scale(0.6);
+}
+
+.theme-icon-leave-to {
+  opacity: 0;
+  transform: rotate(90deg) scale(0.6);
 }
 </style>

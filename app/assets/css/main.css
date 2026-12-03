@@ -6,6 +6,8 @@
    type, hairline rules, one red accent, and the falling sakura backdrop.
    ========================================================================== */
 :root {
+  color-scheme: dark;
+
   --cream: #f5efe9;
   --paper: #0b0b0c;
   --sand: #141414;
@@ -15,6 +17,35 @@
   --line: rgb(245 239 233 / 0.14);
   --line-strong: rgb(245 239 233 / 0.3);
   --line-light: rgb(245 239 233 / 0.14);
+
+  /* Backdrop sky and grain (dark editorial night sky) */
+  --sky:
+    radial-gradient(ellipse 70% 45% at 50% 100%, rgb(232 64 28 / 0.12), transparent 70%),
+    radial-gradient(ellipse 60% 40% at 80% 0%, rgb(255 159 184 / 0.1), transparent 70%),
+    linear-gradient(180deg, #050505 0%, #08080a 55%, #120a0c 100%);
+  --grain-opacity: 0.35;
+}
+
+/* Light side: invert the cream/ink pairing so existing utilities adapt. */
+html.light {
+  color-scheme: light;
+
+  --cream: #141210;
+  --paper: #fdf9f5;
+  --sand: #f0e9e2;
+  --ink: #faf3ef;
+  --ink-soft: #615a53;
+  --accent: #cf3512;
+  --line: rgb(20 18 16 / 0.16);
+  --line-strong: rgb(20 18 16 / 0.32);
+  --line-light: rgb(20 18 16 / 0.12);
+
+  /* Backdrop sky and grain (warm paper daylight) */
+  --sky:
+    radial-gradient(ellipse 70% 45% at 50% 100%, rgb(232 64 28 / 0.1), transparent 70%),
+    radial-gradient(ellipse 60% 40% at 80% 0%, rgb(255 159 184 / 0.22), transparent 70%),
+    linear-gradient(180deg, #fdf8f3 0%, #f8f0e9 55%, #f6e8e2 100%);
+  --grain-opacity: 0.2;
 }
 
 @theme inline {
@@ -213,7 +244,7 @@ h6 {
    -------------------------------------------------------------------------- */
 .grain {
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
-  opacity: 0.35;
+  opacity: var(--grain-opacity, 0.35);
   mix-blend-mode: soft-light;
 }
 
