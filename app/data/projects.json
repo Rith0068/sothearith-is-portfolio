@@ -69,5 +69,81 @@
       "Blade"
     ],
     "link": "https://github.com/Rith0068/sneat-phone-system"
+  },
+  {
+    "year": "2026",
+    "title": "Cafe QR Ordering System",
+    "description": "A full-stack café ordering platform where customers scan a QR code to browse the menu, build a cart, check out and follow their order status, while owners manage menu items, orders and site content from a protected admin area. Built on Next.js 16 and React 19 with shadcn/ui, KOOMPI Cloud auth, libSQL storage, image uploads and a Docker-ready deployment.",
+    "tags": [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "Tailwind CSS",
+      "SQLite",
+      "Docker"
+    ],
+    "link": "https://github.com/Rith0068/cafe-qr-ordering-system"
+  },
+  {
+    "year": "2026",
+    "title": "Shuttle Bus Booking System",
+    "description": "A team-built full-stack bus booking platform pairing a Next.js + Tailwind frontend with a Spring Boot REST API and MySQL database. Covers routes, stops, trips, buses, seats, passengers and reservations, with an admin dashboard for managing the fleet and bookings end-to-end.",
+    "tags": [
+      "Next.js",
+      "TypeScript",
+      "Spring Boot",
+      "Java",
+      "MySQL"
+    ],
+    "link": "https://github.com/Rith0068/shuttle-bus-booking-system"
+  },
+  {
+    "year": "2026",
+    "title": "LUMIÈRE Cosmetics Store",
+    "description": "A storefront and admin experience built for the LUMIÈRE cosmetics brand — product catalogue, product details, cart, checkout, accounts and a protected admin dashboard. React 19 + Vite + Tailwind CSS v4 on the front end with an Express 5 API, session auth and bcrypt.",
+    "tags": [
+      "React",
+      "Vite",
+      "Tailwind CSS",
+      "Express",
+      "Node.js"
+    ],
+    "link": "https://github.com/Rith0068/costomic-store"
+  },
+  {
+    "year": "2026",
+    "title": "Book Space",
+    "description": "A Vue 3 single-page book store with a home catalogue, book detail pages and a shopping cart — built with Vue Router and TypeScript during a frontend exam.",
+    "tags": [
+      "Vue.js",
+      "TypeScript",
+      "Vite",
+      "Vue Router"
+    ],
+    "link": "https://github.com/Rith0068/koem-sothearith-c2-exam"
+  },
+  {
+    "year": "2026",
+    "title": "Laravel Product Catalog",
+    "description": "A Laravel product catalogue built during a backend exam — product listing, create form and store flow wired through Eloquent models, Blade views and MySQL migrations.",
+    "tags": [
+      "Laravel",
+      "PHP",
+      "Blade",
+      "MySQL"
+    ],
+    "link": "https://github.com/Rith0068/koem-sothearith-c2-exam-laravel"
+  },
+  {
+    "year": "2026",
+    "title": "Autonomy Fetching Data",
+    "description": "A React practice app focused on fetching JSON data and rendering it through reusable components, using React Router and hooks with a Tailwind CSS interface.",
+    "tags": [
+      "React",
+      "JavaScript",
+      "Vite",
+      "Tailwind CSS"
+    ],
+    "link": "https://github.com/Rith0068/autonomy-fetching-data"
   }
 ]

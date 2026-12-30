@@ -18,14 +18,18 @@
   --line-strong: rgb(245 239 233 / 0.3);
   --line-light: rgb(245 239 233 / 0.14);
 
-  /* Backdrop sky and grain (sakura dusk: plum night with warm rose glow) */
+  /* Ornate portrait frame (gold + frosted crystal) */
+  --frame-gold: #f0c27a;
+  --frame-gold-light: #fff0cf;
+  --frame-gold-deep: #c9863d;
+  --frame-ice: #bfdcff;
+
+  /* Backdrop sky and grain (sakura dusk: clear indigo night fading to a warm rose horizon) */
   --sky:
-    radial-gradient(ellipse 26% 20% at 64% 30%, rgb(255 231 226 / 0.14), transparent 70%),
-    radial-gradient(ellipse 60% 42% at 50% 42%, rgb(196 74 92 / 0.32), transparent 70%),
-    radial-gradient(ellipse 55% 40% at 84% 2%, rgb(255 152 186 / 0.16), transparent 72%),
-    radial-gradient(ellipse 70% 50% at 8% 100%, rgb(120 32 62 / 0.42), transparent 70%),
-    linear-gradient(180deg, #070507 0%, #120a10 38%, #200f18 68%, #2a0f1a 100%);
-  --grain-opacity: 0.3;
+    radial-gradient(ellipse 46% 32% at 66% 32%, rgb(255 186 198 / 0.22), transparent 72%),
+    radial-gradient(ellipse 84% 40% at 50% 82%, rgb(212 96 122 / 0.26), transparent 72%),
+    linear-gradient(180deg, #08070f 0%, #110d1d 32%, #211127 62%, #371829 86%, #44202f 100%);
+  --grain-opacity: 0.14;
 }
 
 /* Light side: invert the cream/ink pairing so existing utilities adapt. */
@@ -42,14 +46,17 @@ html.light {
   --line-strong: rgb(20 18 16 / 0.32);
   --line-light: rgb(20 18 16 / 0.12);
 
-  /* Backdrop sky and grain (golden-hour sakura daylight) */
+  --frame-gold: #c98f3d;
+  --frame-gold-light: #f8e6bd;
+  --frame-gold-deep: #9c6824;
+  --frame-ice: #7fa6d6;
+
+  /* Backdrop sky and grain (golden-hour sakura daylight, clean and airy) */
   --sky:
-    radial-gradient(ellipse 30% 24% at 64% 34%, rgb(255 250 236 / 0.9), transparent 70%),
-    radial-gradient(ellipse 54% 40% at 64% 36%, rgb(255 220 172 / 0.48), transparent 72%),
-    radial-gradient(ellipse 55% 38% at 84% 4%, rgb(255 238 230 / 0.85), transparent 72%),
-    radial-gradient(ellipse 70% 50% at 10% 100%, rgb(196 92 128 / 0.35), transparent 70%),
-    linear-gradient(180deg, #fdf4f1 0%, #f8ddd2 34%, #f2c3c7 62%, #e3a1b2 100%);
-  --grain-opacity: 0.14;
+    radial-gradient(ellipse 44% 30% at 66% 32%, rgb(255 255 248 / 0.85), transparent 72%),
+    radial-gradient(ellipse 84% 40% at 50% 84%, rgb(255 214 190 / 0.45), transparent 72%),
+    linear-gradient(180deg, #fdf8f4 0%, #fbe8de 34%, #f6d2d2 64%, #efbac2 100%);
+  --grain-opacity: 0.08;
 }
 
 @theme inline {

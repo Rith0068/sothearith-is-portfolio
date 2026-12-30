@@ -27,7 +27,7 @@ const sceneCanvas = ref(null)
 const mountainCanvas = ref(null)
 
 const PETAL_COUNT = 60
-const BLOSSOM_COUNT = 9
+const BLOSSOM_COUNT = 8
 const SPRITE_BOX = 128
 const BLOSSOM_BOX = 256
 const BLOSSOM_RADIUS = BLOSSOM_BOX * 0.36
@@ -51,10 +51,10 @@ const PALETTES = {
       stamen: '#b25a75',
       pollen: '#e9c577',
     },
-    branch: 'rgba(80, 48, 50, 0.62)',
-    branchHighlight: 'rgba(255, 236, 226, 0.16)',
-    barkLight: 'rgba(160, 120, 110, 0.35)',
-    barkDark: 'rgba(42, 24, 26, 0.45)',
+    branch: 'rgba(84, 50, 54, 0.6)',
+    branchHighlight: 'rgba(255, 240, 232, 0.26)',
+    barkLight: 'rgba(170, 128, 118, 0.38)',
+    barkDark: 'rgba(48, 28, 30, 0.45)',
     bokeh: [
       [255, 236, 224],
       [255, 205, 177],
@@ -62,19 +62,25 @@ const PALETTES = {
       [248, 152, 166],
       [255, 247, 240],
     ],
-    bokehAlpha: [0.06, 0.24],
+    bokehAlpha: [0.03, 0.12],
     mountains: {
-      ridge: 'rgba(126, 152, 186, 0.42)',
-      ridgeFade: 'rgba(126, 152, 186, 0)',
-      fuji: 'rgba(94, 124, 170, 0.62)',
-      fujiFade: 'rgba(122, 150, 190, 0)',
-      snow: 'rgba(255, 254, 252, 0.88)',
-      snowFade: 'rgba(255, 252, 250, 0)',
-      snowStreak: 'rgba(255, 255, 255, 0.35)',
-      cloud: 'rgba(255, 252, 248, 0.55)',
+      glow: 'rgba(255, 234, 224, 0.42)',
+      glowFade: 'rgba(255, 234, 224, 0)',
+      sun: 'rgba(255, 254, 250, 0.98)',
+      sunEdge: 'rgba(255, 222, 210, 0.96)',
+      ridge: 'rgba(122, 152, 190, 0.48)',
+      ridgeFade: 'rgba(122, 152, 190, 0.03)',
+      fuji: 'rgba(82, 114, 164, 0.82)',
+      fujiFade: 'rgba(118, 146, 188, 0.08)',
+      snow: 'rgba(255, 254, 252, 0.96)',
+      snowFade: 'rgba(255, 252, 250, 0.2)',
+      snowStreak: 'rgba(255, 255, 255, 0.45)',
+      cloud: 'rgba(255, 252, 248, 0.5)',
       cloudFade: 'rgba(255, 252, 248, 0)',
-      mist: 'rgba(224, 236, 250, 0.3)',
-      mistFade: 'rgba(224, 236, 250, 0)',
+      mist: 'rgba(228, 238, 252, 0.22)',
+      mistFade: 'rgba(228, 238, 252, 0)',
+      hill: 'rgba(156, 172, 204, 0.42)',
+      hillFade: 'rgba(156, 172, 204, 0.04)',
     },
   },
   dark: {
@@ -92,29 +98,35 @@ const PALETTES = {
       stamen: '#c07a8e',
       pollen: '#d9b26a',
     },
-    branch: 'rgba(28, 15, 19, 0.9)',
-    branchHighlight: 'rgba(255, 210, 220, 0.07)',
-    barkLight: 'rgba(110, 72, 82, 0.28)',
-    barkDark: 'rgba(0, 0, 0, 0.55)',
+    branch: 'rgba(34, 20, 28, 0.9)',
+    branchHighlight: 'rgba(255, 220, 232, 0.2)',
+    barkLight: 'rgba(132, 92, 112, 0.36)',
+    barkDark: 'rgba(6, 3, 8, 0.6)',
     bokeh: [
       [255, 196, 168],
       [255, 146, 174],
       [214, 100, 132],
       [255, 224, 210],
     ],
-    bokehAlpha: [0.05, 0.15],
+    bokehAlpha: [0.025, 0.08],
     mountains: {
-      ridge: 'rgba(104, 140, 190, 0.4)',
-      ridgeFade: 'rgba(104, 140, 190, 0)',
-      fuji: 'rgba(62, 96, 150, 0.92)',
-      fujiFade: 'rgba(74, 108, 158, 0)',
-      snow: 'rgba(214, 232, 255, 0.58)',
-      snowFade: 'rgba(206, 224, 250, 0)',
-      snowStreak: 'rgba(214, 232, 255, 0.24)',
-      cloud: 'rgba(150, 170, 215, 0.09)',
-      cloudFade: 'rgba(150, 170, 215, 0)',
-      mist: 'rgba(84, 116, 164, 0.2)',
-      mistFade: 'rgba(84, 116, 164, 0)',
+      glow: 'rgba(255, 198, 208, 0.26)',
+      glowFade: 'rgba(255, 198, 208, 0)',
+      sun: 'rgba(255, 248, 242, 0.98)',
+      sunEdge: 'rgba(255, 216, 204, 0.94)',
+      ridge: 'rgba(120, 150, 206, 0.52)',
+      ridgeFade: 'rgba(120, 150, 206, 0.03)',
+      fuji: 'rgba(56, 90, 150, 0.96)',
+      fujiFade: 'rgba(70, 104, 160, 0.1)',
+      snow: 'rgba(234, 244, 255, 0.94)',
+      snowFade: 'rgba(224, 238, 255, 0.14)',
+      snowStreak: 'rgba(226, 240, 255, 0.42)',
+      cloud: 'rgba(190, 204, 236, 0.12)',
+      cloudFade: 'rgba(190, 204, 236, 0)',
+      mist: 'rgba(128, 158, 208, 0.16)',
+      mistFade: 'rgba(128, 158, 208, 0)',
+      hill: 'rgba(28, 22, 48, 0.8)',
+      hillFade: 'rgba(32, 24, 52, 0.16)',
     },
   },
 }
@@ -170,7 +182,7 @@ function getParticleCounts() {
   const factor = Math.sqrt((window.innerWidth * window.innerHeight) / BASE_VIEWPORT)
   return {
     petals: Math.round(Math.min(140, Math.max(36, PETAL_COUNT * factor))),
-    blossoms: Math.round(Math.min(18, Math.max(6, BLOSSOM_COUNT * factor))),
+    blossoms: Math.round(Math.min(14, Math.max(5, BLOSSOM_COUNT * factor))),
   }
 }
 
@@ -378,7 +390,7 @@ function makeBlossom(anywhereY) {
   return {
     x: Math.random() * width,
     y: anywhereY ? Math.random() * height : -90,
-    r: (11 + Math.random() * 14) * (0.7 + depth * 0.6),
+    r: (9 + Math.random() * 12) * (0.7 + depth * 0.6),
     speed: (11 + Math.random() * 16) * (0.7 + depth * 0.7),
     sway: 12 + Math.random() * 24,
     swaySpeed: 0.5 + Math.random() * 0.7,
@@ -387,7 +399,7 @@ function makeBlossom(anywhereY) {
     spin: (Math.random() - 0.5) * 0.45,
     flutter: Math.random() * Math.PI * 2,
     flutterSpeed: 0.8 + Math.random() * 1.2,
-    alpha: 0.55 + depth * 0.4,
+    alpha: 0.45 + depth * 0.4,
     soft: Math.random() < 0.28,
   }
 }
@@ -457,7 +469,7 @@ function drawBranchTree(g, x, y, angle, length, thickness, depth, rand, flowerSc
   }
 
   if (depth <= 2) {
-    const flowers = 2 + Math.floor(rand() * 3)
+    const flowers = 1 + Math.floor(rand() * 2)
     for (let i = 0; i < flowers; i++) {
       const t = 0.4 + rand() * 0.6
       const fx = x + (endX - x) * t + (rand() - 0.5) * 14
@@ -466,9 +478,9 @@ function drawBranchTree(g, x, y, angle, length, thickness, depth, rand, flowerSc
         g,
         fx,
         fy,
-        (6 + rand() * 10) * flowerScale,
+        (5 + rand() * 8) * flowerScale,
         rand() * Math.PI * 2,
-        0.6 + rand() * 0.35
+        0.55 + rand() * 0.35
       )
     }
   }
@@ -593,6 +605,33 @@ function drawMountains() {
   const pal = palette.value.mountains
   const horizon = h * 0.78
 
+  // Crisp sun/moon disc with a soft halo for a clear focal point in the sky.
+  const sunX = w * 0.8
+  const sunY = h * 0.24
+  const sunRadius = Math.max(18, Math.min(w, h) * 0.038)
+  const halo = g.createRadialGradient(sunX, sunY, sunRadius * 0.4, sunX, sunY, sunRadius * 7)
+  halo.addColorStop(0, pal.glow)
+  halo.addColorStop(1, pal.glowFade)
+  g.fillStyle = halo
+  g.beginPath()
+  g.arc(sunX, sunY, sunRadius * 7, 0, Math.PI * 2)
+  g.fill()
+
+  const sunGrad = g.createRadialGradient(
+    sunX - sunRadius * 0.25,
+    sunY - sunRadius * 0.25,
+    sunRadius * 0.1,
+    sunX,
+    sunY,
+    sunRadius
+  )
+  sunGrad.addColorStop(0, pal.sun)
+  sunGrad.addColorStop(1, pal.sunEdge)
+  g.fillStyle = sunGrad
+  g.beginPath()
+  g.arc(sunX, sunY, sunRadius, 0, Math.PI * 2)
+  g.fill()
+
   // Wispy high clouds.
   drawClouds(g, w, h, pal)
 
@@ -602,14 +641,15 @@ function drawMountains() {
   ridgeGrad.addColorStop(1, pal.ridgeFade)
   drawRidge(g, w, h, horizon - h * 0.09, h * 0.16, ridgeGrad, mulberry32(0x7a11ce))
 
-  // Mount Fuji silhouette with a snow cap.
-  const cx = w * 0.7
-  const peakY = h * 0.56
-  const halfWidth = Math.min(w * 0.24, h * 0.62)
+  // Mount Fuji silhouette with a crisp snow cap.
+  const cx = w * 0.58
+  const peakY = h * 0.57
+  const halfWidth = Math.min(w * 0.22, h * 0.56)
   const rise = horizon - peakY
 
-  const fujiGrad = g.createLinearGradient(0, peakY, 0, horizon + h * 0.04)
+  const fujiGrad = g.createLinearGradient(0, peakY, 0, horizon + h * 0.06)
   fujiGrad.addColorStop(0, pal.fuji)
+  fujiGrad.addColorStop(0.72, pal.fuji)
   fujiGrad.addColorStop(1, pal.fujiFade)
   g.fillStyle = fujiGrad
   fujiPath(g, cx, peakY, horizon, halfWidth)
@@ -661,19 +701,19 @@ function drawMountains() {
   }
   g.restore()
 
-  // Atmospheric haze over the mountain base.
-  const mist = g.createLinearGradient(0, horizon - h * 0.09, 0, horizon + h * 0.1)
+  // Atmospheric haze over the mountain base (kept light so the silhouette stays clear).
+  const mist = g.createLinearGradient(0, horizon - h * 0.08, 0, horizon + h * 0.08)
   mist.addColorStop(0, pal.mistFade)
-  mist.addColorStop(0.45, pal.mist)
+  mist.addColorStop(0.5, pal.mist)
   mist.addColorStop(1, pal.mistFade)
   g.fillStyle = mist
-  g.fillRect(0, horizon - h * 0.09, w, h * 0.19)
+  g.fillRect(0, horizon - h * 0.08, w, h * 0.16)
 
-  // Low foothills in front of the peak.
-  const hillGrad = g.createLinearGradient(0, horizon - h * 0.08, 0, horizon + h * 0.04)
-  hillGrad.addColorStop(0, pal.fuji)
-  hillGrad.addColorStop(1, pal.fujiFade)
-  drawRidge(g, w, h, horizon + h * 0.02, h * 0.07, hillGrad, mulberry32(0x0badf00d))
+  // Low foothills in front of the peak for a clear foreground plane.
+  const hillGrad = g.createLinearGradient(0, horizon - h * 0.02, 0, horizon + h * 0.12)
+  hillGrad.addColorStop(0, pal.hill)
+  hillGrad.addColorStop(1, pal.hillFade)
+  drawRidge(g, w, h, horizon + h * 0.045, h * 0.055, hillGrad, mulberry32(0x0badf00d))
 }
 
 function drawScene() {
@@ -695,12 +735,12 @@ function drawScene() {
   const pal = palette.value
   const rand = mulberry32(0x5a6b7c)
 
-  // Soft bokeh lights, denser than a flat gradient so the sky feels photographic.
-  const bokehCount = Math.round((w * h) / 30000)
+  // Soft bokeh lights, kept subtle so the sky reads clean and uncluttered.
+  const bokehCount = Math.round((w * h) / 60000)
   for (let i = 0; i < bokehCount; i++) {
     const x = rand() * w
     const y = rand() * h
-    const radius = 8 + Math.pow(rand(), 1.6) * Math.min(w, h) * 0.11
+    const radius = 8 + Math.pow(rand(), 1.6) * Math.min(w, h) * 0.085
     const col = pal.bokeh[Math.floor(rand() * pal.bokeh.length)]
     const a = pal.bokehAlpha[0] + rand() * (pal.bokehAlpha[1] - pal.bokehAlpha[0])
 
@@ -884,11 +924,7 @@ watch(isLight, () => {
   will-change: transform;
 }
 
-.mountains {
-  filter: blur(5px);
-}
-
 .scene {
-  filter: saturate(1.02);
+  filter: saturate(1.05);
 }
 </style>
